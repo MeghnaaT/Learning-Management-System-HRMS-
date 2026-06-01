@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #0f0f11;
+  --surface:     #18181c;
+  --surface2:    #222228;
+  --border:      #2e2e38;
+  --accent:      #7c6ef7;
+  --accent-dim:  #3d3780;
+  --accent-glow: rgba(124,110,247,0.18);
+  --danger:      #f25f5c;
+  --danger-dim:  rgba(242,95,92,0.12);
+  --danger-glow: rgba(242,95,92,0.25);
+  --text:        #ececf0;
+  --muted:       #7a7a90;
+  --input-bg:    #1c1c22;
+  --radius:      12px;
+  --radius-sm:   8px;
+  --font-head:   'Syne', sans-serif;
+  --font-body:   'DM Sans', sans-serif;
+  --transition:  0.2s cubic-bezier(.4,0,.2,1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Container */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Heading */
+h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 36px;
+  position: relative;
+  display: inline-block;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 40%;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 99px;
+}
+
+/* Form card — 2-column grid */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+
+/* Field wrapper — keeps input + error together as one grid cell */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Input */
+input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  -webkit-appearance: none;
+}
+
+input::placeholder {
+  color: var(--muted);
+  font-weight: 300;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Error state — red border + tinted bg on the input */
+.field--error input {
+  border-color: var(--danger);
+}
+
+.field--error input:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-glow);
+}
+
+/* Error message */
+p.error {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--danger);
+  letter-spacing: 0.01em;
+  margin-top: 5px;
+  padding-left: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  animation: errFade 0.15s ease;
+}
+
+p.error::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--danger);
+  flex-shrink: 0;
+}
+
+@keyframes errFade {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Button row — spans both columns */
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* Buttons — base */
+button {
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 24px;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+button:active { transform: scale(0.97); }
+
+/* Add User — accent filled */
+.form-actions button:first-child {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 18px var(--accent-glow);
+}
+.form-actions button:first-child:hover {
+  background: #9485ff;
+  box-shadow: 0 6px 24px rgba(124,110,247,0.35);
+}
+
+/* Update User — ghost */
+.form-actions button:last-child {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.form-actions button:last-child:hover {
+  background: var(--border);
+}
+
+/* Table action buttons */
+td button {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.78rem;
+  padding: 6px 13px;
+  border-radius: 6px;
+  letter-spacing: 0;
+}
+
+td button:first-of-type {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  box-shadow: none;
+}
+td button:first-of-type:hover { background: var(--accent-glow); }
+
+td button:last-of-type {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(242,95,92,0.3);
+  box-shadow: none;
+  margin-left: 6px;
+}
+td button:last-of-type:hover { background: var(--danger-dim); }
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+thead { background: var(--surface2); }
+
+th {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr {
+  background: var(--surface);
+  transition: background var(--transition);
+}
+tbody tr:hover { background: var(--surface2); }
+
+td:first-child {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* Responsive */
+@media (max-width: 580px) {
+  .form-card { grid-template-columns: 1fr; }
+  .form-actions { grid-column: 1; flex-direction: column; }
+  .form-actions button { width: 100%; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* Number input — hide spinner */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type=number] { -moz-appearance: textfield; }
